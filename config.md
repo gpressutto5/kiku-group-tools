@@ -1,0 +1,6 @@
+- `context_fields`: fields that belong to one context and become a Kiku group (one page per context).
+- `image_fields`: context fields holding `<img>` tags; the group ID goes on each image instead of a wrapping span.
+- `sentence_field`: the sentence field, used when a context has no furigana (see below).
+- `furigana_field`: Kiku shows this field instead of the sentence whenever it isn't empty. A context without furigana gets its plain sentence here, so every page still shows a sentence.
+- `word_field`: the word field. It identifies the note, is never grouped, and is used to warn when merging notes with different words.
+- `special_tags`: tags that are not copied from merged notes.

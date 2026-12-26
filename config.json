@@ -1,0 +1,8 @@
+{
+    "context_fields": ["Picture", "Sentence", "SentenceFurigana", "SentenceAudio", "SentenceTranslation", "MiscInfo"],
+    "image_fields": ["Picture"],
+    "sentence_field": "Sentence",
+    "furigana_field": "SentenceFurigana",
+    "word_field": "Expression",
+    "special_tags": ["leech", "marked", "potential_leech"]
+}
