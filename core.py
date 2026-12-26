@@ -12,7 +12,7 @@ from __future__ import annotations
 import html as html_lib
 import re
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 
 GROUP_ATTR_RE = re.compile(r"""\bdata-group-id\s*=\s*(["']?)(\d+)\1""", re.IGNORECASE)
 _TOKEN_RE = re.compile(r"(<[^>]+>)", re.DOTALL)
@@ -100,6 +100,25 @@ def gid_label(gid: int) -> str:
         if 2000 <= when.year <= 2100:
             return when.strftime("%Y-%m-%d")
     return str(gid)
+
+
+_KIKU_DATE_MIN = int(datetime(2000, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+_KIKU_DATE_MAX = int(datetime(2100, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+
+
+def kiku_shows_date(gid: int) -> bool:
+    """Kiku labels a page with a date when its group ID is a millisecond timestamp in 2000-2099."""
+    return _KIKU_DATE_MIN <= gid < _KIKU_DATE_MAX
+
+
+def order_moves_dates(ordered: list[Group]) -> bool:
+    """Whether saving this order puts a date label on a different page's content.
+
+    Kiku shows pages by descending group ID and labels each with the date its ID encodes, so any order
+    other than descending ID reassigns IDs, and the dates stay in position instead of following the content.
+    """
+    ids = assign_ids(ordered)
+    return any(g.gid != gid and (kiku_shows_date(g.gid) or kiku_shows_date(gid)) for g, gid in zip(ordered, ids))
 
 
 def split_field(value: str) -> list[Fragment]:

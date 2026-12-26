@@ -58,10 +58,27 @@ class GroupOrderList(QWidget):
         buttons.addWidget(down)
         buttons.addStretch()
 
-        layout = QHBoxLayout(self)
+        row = QHBoxLayout()
+        row.addWidget(self.list, 1)
+        row.addLayout(buttons)
+
+        self._by_key = {g.key: g for g in groups}
+        self.date_warning = QLabel(
+            "⚠ Kiku shows dates by position, not by content: with this order, pages will show each other's dates. "
+            "The page that comes first always shows the most recent date."
+        )
+        self.date_warning.setWordWrap(True)
+        self.date_warning.setStyleSheet("color: #b9770e; font-weight: bold;")
+        self.date_warning.setVisible(False)
+
+        layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.addWidget(self.list, 1)
-        layout.addLayout(buttons)
+        layout.addLayout(row, 1)
+        layout.addWidget(self.date_warning)
+
+        model = self.list.model()
+        for signal in (model.rowsMoved, model.rowsInserted, model.rowsRemoved, model.layoutChanged):
+            signal.connect(self._update_date_warning)
 
     def _move(self, delta: int) -> None:
         row = self.list.currentRow()
@@ -74,6 +91,12 @@ class GroupOrderList(QWidget):
 
     def order(self) -> list[str]:
         return [self.list.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.list.count())]
+
+    def _update_date_warning(self, *_args) -> None:
+        if self.list.count() != len(self._by_key):
+            return  # mid-move: an item was taken out and not yet put back
+        ordered = [self._by_key[key] for key in self.order() if key in self._by_key]
+        self.date_warning.setVisible(core.order_moves_dates(ordered))
 
 
 def _order_hint() -> QLabel:

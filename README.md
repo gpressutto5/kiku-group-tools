@@ -71,6 +71,8 @@ What a merge does:
 
 Kiku shows pages in descending group ID order, so reordering reassigns the note's existing IDs to match the new order.
 
+Kiku also labels each page with the date its group ID encodes. Order and date come from the same number, so the dates stay in position instead of following the content. Put a 2024 page before a 2026 one and the first page shows 2026, the second 2024. The dialog warns you when your order will do this. The same applies to the page order in the merge dialog.
+
 ### Undo
 
 Each merge or reorder is a single undo step. **Edit > Undo** in the main window reverts it completely and also restores deleted notes.

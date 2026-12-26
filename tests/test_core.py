@@ -74,6 +74,12 @@ class ReorderTest(unittest.TestCase):
 
 
 class HelpersTest(unittest.TestCase):
+    def test_order_moves_dates_only_when_dated_ids_change_page(self):
+        new, old = core.Group("n", 1788310471744, 1), core.Group("o", 1708637440738, 2)
+        self.assertFalse(core.order_moves_dates([new, old]))
+        self.assertTrue(core.order_moves_dates([old, new]))
+        self.assertFalse(core.order_moves_dates([core.Group("a", 1, 1), core.Group("b", 2, 1)]))
+
     def test_tags_deduplicated_without_special_tags(self):
         self.assertEqual(core.merged_tags([["asbplayer"], ["Asbplayer", "leech", "yomitan"]], S), ["asbplayer", "yomitan"])
 
