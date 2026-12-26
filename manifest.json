@@ -1,4 +1,5 @@
 {
     "package": "kiku_group_tools",
-    "name": "Kiku Group Tools"
+    "name": "Kiku Group Tools",
+    "human_version": "0.1.0"
 }
