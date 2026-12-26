@@ -12,6 +12,14 @@ An Anki add-on for managing [Kiku field groups](https://kiku.youyoumu.my.id/fiel
 
 ## Installation
 
+### From AnkiWeb (recommended)
+
+1. In Anki, open **Tools > Add-ons > Get Add-ons…**
+2. Paste the code **`652439886`** and click OK.
+3. Restart Anki.
+
+The add-on's page is [ankiweb.net/shared/info/652439886](https://ankiweb.net/shared/info/652439886). Installing from AnkiWeb also gets you updates through **Tools > Add-ons > Check for Updates**.
+
 ### From a release file
 
 1. Download `kiku_group_tools.ankiaddon` from the repository's releases, or build it yourself (see [Development](#development)).

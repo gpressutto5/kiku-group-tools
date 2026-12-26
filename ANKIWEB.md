@@ -1,6 +1,8 @@
 # AnkiWeb listing
 
-Copy for the add-on page at https://ankiweb.net/shared/addons. Upload the `kiku_group_tools.ankiaddon` from the latest GitHub release.
+Published at https://ankiweb.net/shared/info/652439886 (code `652439886`). This file holds the listing text. To publish an update, open the add-on from https://ankiweb.net/shared/addons, upload the `kiku_group_tools.ankiaddon` from the latest GitHub release, and update the tested version range if needed.
+
+**Supported versions:** 25.02 to 26.09 (no `-` prefix, so newer versions can still install it)
 
 **Title:** Kiku Group Tools: merge duplicates and reorder Kiku pages
 
