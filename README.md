@@ -111,3 +111,7 @@ To build an `.ankiaddon` file:
 ```bash
 zip kiku_group_tools.ankiaddon __init__.py core.py ops.py dialog.py config.json config.md manifest.json
 ```
+
+## License
+
+[AGPL-3.0](LICENSE), the same license as Anki.
